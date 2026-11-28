@@ -64,6 +64,7 @@
               {{ navidrome_container_network }}
           register: navidrome_network_deletion_result
           changed_when: navidrome_container_network in navidrome_network_deletion_result.stdout
+          failed_when: navidrome_network_deletion_result.rc != 0 and 'not found' not in navidrome_network_deletion_result.stderr
 
 - name: Check existence of Navidrome local data path
   ansible.builtin.stat:
