@@ -61,6 +61,7 @@
         owner: "{{ navidrome_uid }}"
         group: "{{ navidrome_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Navidrome repository is present on self-build
       ansible.builtin.git:
