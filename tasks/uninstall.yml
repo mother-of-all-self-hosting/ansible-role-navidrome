@@ -54,7 +54,7 @@
           community.docker.docker_network:
             name: "{{ navidrome_container_network }}"
             state: absent
-          register: navidrome_network_deletion_result
+          register: navidrome_network_deletion_result_ansible_module
 
         - name: Ensure Navidrome container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -62,9 +62,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ navidrome_container_network }}
-          register: navidrome_network_deletion_result
-          changed_when: navidrome_container_network in navidrome_network_deletion_result.stdout
-          failed_when: navidrome_network_deletion_result.rc != 0 and 'not found' not in navidrome_network_deletion_result.stderr
+          register: navidrome_network_deletion_result_command
+          changed_when: navidrome_container_network in navidrome_network_deletion_result_command.stdout
+          failed_when: navidrome_network_deletion_result_command.rc != 0 and 'not found' not in navidrome_network_deletion_result_command.stderr
 
 - name: Check existence of Navidrome local data path
   ansible.builtin.stat:
