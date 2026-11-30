@@ -16,7 +16,7 @@ navidrome_identifier: navidrome
 navidrome_base_path: "/{{ navidrome_identifier }}"
 navidrome_data_path: "{{ navidrome_base_path }}/data"
 
-# renovate: datasource=docker depName=deluan/navidrome versioning=semver
+# renovate: datasource=docker depName=navidrome/navidrome versioning=semver
 navidrome_version: 0.65.0
 
 navidrome_uid: ""
@@ -32,7 +32,7 @@ navidrome_hostname: ""
 # This value must either be `/` or not end with a slash (e.g. `/navidrome`).
 navidrome_path_prefix: /
 
-navidrome_container_image: "{{ navidrome_container_image_registry_prefix }}deluan/navidrome:{{ navidrome_container_image_tag }}"
+navidrome_container_image: "{{ navidrome_container_image_registry_prefix }}navidrome/navidrome:{{ navidrome_container_image_tag }}"
 navidrome_container_image_tag: "{{ navidrome_version }}"
 navidrome_container_image_registry_prefix: "{{ navidrome_container_image_registry_prefix_upstream }}"
 navidrome_container_image_registry_prefix_upstream: "{{ navidrome_container_image_registry_prefix_upstream_default }}"
