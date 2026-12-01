@@ -83,6 +83,12 @@
         path: "{{ navidrome_container_image_self_build_src_files_path }}"
         pull: true
         rebuild: "{{ 'always' if navidrome_git_pull_results.changed | bool else 'never' }}"
+        args:
+          # Navidrome's Dockerfile opens with `FROM --platform=$BUILDPLATFORM`,
+          # so the build stage runs on whatever this names. Without passing it,
+          # `navidrome_container_image_self_build_environment_buildplatform`
+          # was a setting that did nothing.
+          BUILDPLATFORM: "{{ navidrome_container_image_self_build_environment_buildplatform }}"
       register: navidrome_container_image_build_result
 
 - name: Run if 'host' network is not specified to be used
