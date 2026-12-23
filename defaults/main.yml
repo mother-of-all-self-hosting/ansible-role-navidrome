@@ -19,6 +19,8 @@ navidrome_data_path: "{{ navidrome_base_path }}/data"
 # renovate: datasource=docker depName=navidrome/navidrome versioning=semver
 navidrome_version: 0.66.0
 
+navidrome_architecture: amd64
+
 navidrome_uid: ""
 navidrome_gid: ""
 
