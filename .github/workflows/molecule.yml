@@ -59,7 +59,7 @@ jobs:
           path: navidrome
 
       - name: Set up Python
-        uses: actions/setup-python@v6.3.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: navidrome/.python-version
           cache: pip
@@ -149,7 +149,7 @@ jobs:
           path: navidrome
 
       - name: Set up Python
-        uses: actions/setup-python@v6.3.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: navidrome/.python-version
           cache: pip
